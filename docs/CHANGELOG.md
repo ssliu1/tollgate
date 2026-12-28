@@ -1,9 +1,13 @@
 # Changelog
 
-## Not released yet
+## v0.9.2 - a new look for the console
 
-- The console has a new look, taken from a toll plaza. Each provider is a lane with a signal, and a task has a bar that fills up to its cap. No page or function is gone.
-- The console works on a phone.
+- The console now looks like a toll plaza. Each provider is a lane with a signal, and a task has a bar that fills up to its cap. No page or function is gone.
+- It works on a phone.
+- In the request list, Enter opens the selected request.
+- Dialog buttons say what they do, for example "Create key" instead of "OK".
+
+**When you upgrade:** no migration and no new setting. Only the console changed.
 
 ## v0.9.1 - fixes from a test with a real model
 
