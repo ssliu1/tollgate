@@ -17,12 +17,12 @@ export default function Topology() {
           <EmptyState title="No providers yet" hint="Add a provider under Providers & models and it appears here." />
         </div>
       ) : (
-        <div className="panel">
+        <div>
           <div className="topology-wrap">
             <TopologyGraph data={data} />
           </div>
           <div className="panel-note">
-            A thicker line means more requests in the last 5 seconds. The numbers are for this gateway instance.
+            More cars mean more requests in the last 5 seconds. The numbers are for this gateway instance.
           </div>
         </div>
       )}

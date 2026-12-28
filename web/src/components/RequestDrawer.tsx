@@ -64,7 +64,7 @@ function Detail({ e }: { e: LiveEvent }) {
           {
             key: "p",
             label: "Provider",
-            children: e.upstream_model ? `${e.provider} · ${e.upstream_model}` : e.provider,
+            children: e.upstream_model ? `${e.provider} (${e.upstream_model})` : e.provider,
           },
           { key: "k", label: "Key", children: <span className="mono">{e.key_prefix}…</span> },
           { key: "l", label: "Latency", children: <span className="num">{ms(e.latency_ms)}</span> },

@@ -76,7 +76,7 @@ export default function Audit() {
           total: data?.total ?? 0,
           showSizeChanger: false,
           onChange: setPage,
-          showTotal: (t) => `${num(t)} entries`,
+          showTotal: (t) => `${num(t)} ${t === 1 ? "entry" : "entries"}`,
         }}
         expandable={{
           rowExpandable: (e) => !!(e.before || e.after),

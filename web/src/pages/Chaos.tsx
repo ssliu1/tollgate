@@ -5,7 +5,7 @@ import dayjs from "dayjs";
 import { get, post, type ChaosTarget, type Faults, type Meta, type Topology } from "../api";
 import ChartTip from "../components/ChartTip";
 import PageTitle from "../components/PageTitle";
-import { providerState } from "../components/providerState";
+import ProviderSignal from "../components/ProviderSignal";
 import State from "../components/State";
 import { EmptyState, ErrorState, LoadingState } from "../components/States";
 import TopologyGraph from "../components/TopologyGraph";
@@ -93,7 +93,7 @@ function ProviderRates({ data }: { data: Topology }) {
           <div key={p.id} className="rate-row">
             <div>
               <div>{p.name}</div>
-              <State {...providerState(p, palette)} />
+              <ProviderSignal provider={p} />
             </div>
             <div style={{ height: isLast ? 84 : 60 }}>
               <ResponsiveContainer>
@@ -201,7 +201,7 @@ export default function Chaos() {
               <EmptyState title="No mock providers" hint="Fault injection works on providers of type Mock (testing)." />
             </div>
           ) : (
-            <div className="panel">
+            <div className="section">
               {targets.data.map((t) => (
                 <Target
                   key={t.base_url}
@@ -217,7 +217,7 @@ export default function Chaos() {
               ))}
             </div>
           )}
-          <div className="panel">
+          <div className="section">
             <div className="panel-title">Breaker log</div>
             <div className="breaker-log num">
               {breakerLog.length === 0 && <span className="muted">No state changes yet.</span>}
@@ -233,10 +233,10 @@ export default function Chaos() {
         </div>
         {data ? (
           <div>
-            <div className="panel topology-wrap">
+            <div className="topology-wrap">
               <TopologyGraph data={data} />
             </div>
-            <div className="panel">
+            <div className="section">
               <div className="panel-title">
                 Requests per second <span className="muted">last 90 seconds</span>
               </div>

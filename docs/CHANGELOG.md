@@ -1,5 +1,10 @@
 # Changelog
 
+## Not released yet
+
+- The console has a new look, taken from a toll plaza. Each provider is a lane with a signal, and a task has a bar that fills up to its cap. No page or function is gone.
+- The console works on a phone.
+
 ## v0.9.1 - fixes from a test with a real model
 
 **The project is now called TollGate.** Before, it was LLM Gateway.

@@ -34,10 +34,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return { mode, palette, toggle };
   }, [mode, palette]);
 
-  // Buttons are near-black (near-white in dark). Focused fields and controls with a white handle or tick are blue.
-  const blueControl = { colorPrimary: palette.data, colorPrimaryHover: palette.data };
-
-  const blueFocus = { activeBorderColor: palette.data, hoverBorderColor: palette.textMuted };
+  // Main buttons and switched-on controls are pieces of the green sign, so their white letters and ticks stay readable.
+  const signControl = { colorPrimary: palette.sign, colorPrimaryHover: palette.signHover };
+  const focus = { activeBorderColor: palette.data, hoverBorderColor: palette.textMuted };
 
   return (
     <ThemeContext.Provider value={value}>
@@ -46,10 +45,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         theme={{
           algorithm: mode === "dark" ? antTheme.darkAlgorithm : antTheme.defaultAlgorithm,
           token: {
-            colorPrimary: palette.text,
+            colorPrimary: palette.data,
             colorBgBase: palette.bg,
             colorBgContainer: palette.surface,
-            colorBgElevated: mode === "dark" ? palette.surfaceRaised : palette.surface,
+            colorBgElevated: palette.surface,
             colorBorder: palette.border,
             colorBorderSecondary: palette.border,
             colorText: palette.text,
@@ -62,41 +61,42 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
             colorLink: palette.data,
             borderRadius: RADIUS,
             borderRadiusLG: RADIUS,
-            controlHeight: 30,
+            controlHeight: 32,
             controlOutline: `${palette.data}33`,
             fontFamily: FONT_SANS,
             fontFamilyCode: FONT_MONO,
-            fontSize: 13,
+            fontSize: 14,
           },
           components: {
-            Alert: { colorWarningBg: palette.surfaceRaised, colorWarningBorder: palette.border },
+            Alert: { colorWarningBg: palette.surface, colorWarningBorder: palette.border },
             Button: {
-              colorPrimary: palette.text,
-              colorPrimaryHover: palette.textMuted,
-              primaryColor: palette.bg,
+              ...signControl,
+              colorPrimaryActive: palette.sign,
+              primaryColor: "#ffffff",
               primaryShadow: "none",
               defaultShadow: "none",
               dangerShadow: "none",
             },
-            Input: blueFocus,
-            InputNumber: blueFocus,
-            Checkbox: blueControl,
-            Radio: blueControl,
-            Switch: blueControl,
-            DatePicker: { ...blueFocus, colorTextLightSolid: palette.bg },
-            Select: { ...blueFocus, optionSelectedBg: palette.hover },
+            Input: focus,
+            InputNumber: focus,
+            Checkbox: signControl,
+            Radio: signControl,
+            Switch: signControl,
+            DatePicker: { ...focus, ...signControl },
+            Select: { ...focus, optionSelectedBg: palette.hover },
             Segmented: {
               trackBg: palette.hover,
-              itemSelectedBg: mode === "dark" ? "#3a3a3a" : palette.surface,
+              itemSelectedBg: mode === "dark" ? palette.border : palette.surface,
               itemColor: palette.textMuted,
             },
             Table: {
-              headerBg: palette.surface,
+              colorBgContainer: palette.bg, // tables lie on the page, not on a card
+              headerBg: palette.bg,
               headerColor: palette.textMuted,
               headerSplitColor: "transparent",
-              rowExpandedBg: palette.surfaceRaised,
-              rowHoverBg: palette.surfaceRaised,
-              cellPaddingBlock: 6,
+              rowExpandedBg: palette.surface,
+              rowHoverBg: palette.hover,
+              cellPaddingBlock: 7,
               cellPaddingInline: 10,
             },
           },

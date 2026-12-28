@@ -110,7 +110,7 @@ export default function Playground() {
   return (
     <>
       <PageTitle title="Playground" />
-      <div className="panel">
+      <div>
         <div className="playground-form">
           <div className="toolbar">
             <Select

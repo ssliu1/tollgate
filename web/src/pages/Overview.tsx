@@ -4,13 +4,11 @@ import { Segmented } from "antd";
 import dayjs from "dayjs";
 import { get, type Overview as OverviewData } from "../api";
 import { axisMoney, compact, money, ms, num, pct, roundMoney } from "../format";
+import Lanes from "../components/Lanes";
 import MetricTabs, { type Metric } from "../components/MetricTabs";
 import PageTitle from "../components/PageTitle";
-import State from "../components/State";
-import { probeText, providerState } from "../components/providerState";
 import { EmptyState, ErrorState, LoadingState } from "../components/States";
 import TimeChart, { type Series } from "../components/TimeChart";
-import { useTopology } from "../components/useTopology";
 import { useTheme } from "../useTheme";
 
 const MINUTE = 60_000;
@@ -74,80 +72,37 @@ function timeline(data: OverviewData, fetchedAt: number, count: number, step: nu
 // Requests and spend per model. The pale bar behind a name is its share of all requests.
 function Models({ data }: { data: OverviewData }) {
   return (
-    <div className="panel">
-      <table className="list">
-        <thead>
+    <table className="list">
+      <thead>
+        <tr>
+          <th>Models</th>
+          <th>Requests</th>
+          <th>Spend</th>
+        </tr>
+      </thead>
+      <tbody className="num">
+        {data.by_model.length === 0 && (
           <tr>
-            <th>Models</th>
-            <th>Requests</th>
-            <th>Spend</th>
+            <td colSpan={3} className="muted">
+              No requests yet
+            </td>
           </tr>
-        </thead>
-        <tbody className="num">
-          {data.by_model.length === 0 && (
-            <tr>
-              <td colSpan={3} className="muted">
-                No requests yet
+        )}
+        {data.by_model.map((m) => {
+          const share = (m.requests / data.totals.requests) * 100;
+          return (
+            <tr key={m.model} title={`${share.toFixed(1)}% of all requests`}>
+              <td className="share-cell">
+                <span className="share-bar" style={{ width: `${share}%` }} />
+                <span>{m.model || "—"}</span>
               </td>
+              <td>{num(m.requests)}</td>
+              <td>{roundMoney(m.cost_micros)}</td>
             </tr>
-          )}
-          {data.by_model.map((m) => {
-            const share = (m.requests / data.totals.requests) * 100;
-            return (
-              <tr key={m.model} title={`${share.toFixed(1)}% of all requests`}>
-                <td className="share-cell">
-                  <span className="share-bar" style={{ width: `${share}%` }} />
-                  <span>{m.model || "—"}</span>
-                </td>
-                <td>{num(m.requests)}</td>
-                <td>{roundMoney(m.cost_micros)}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-// State of every provider right now, whatever range is selected above.
-function Providers() {
-  const { palette } = useTheme();
-  const { data, isError } = useTopology();
-  return (
-    <div className="panel">
-      <table className="list">
-        <thead>
-          <tr>
-            <th>Providers</th>
-            <th className="left">State</th>
-            <th>Probe</th>
-            <th>Requests/s</th>
-          </tr>
-        </thead>
-        <tbody className="num">
-          {!data?.providers.length && (
-            <tr>
-              <td colSpan={4} className="muted">
-                {isError ? "Could not load the providers" : data ? "No providers yet" : "Loading…"}
-              </td>
-            </tr>
-          )}
-          {data?.providers.map((p) => {
-            return (
-              <tr key={p.id}>
-                <td>{p.name}</td>
-                <td className="left">
-                  <State {...providerState(p, palette)} />
-                </td>
-                <td>{probeText(p)}</td>
-                <td>{p.rps_5s.toFixed(1)}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }
 
@@ -174,6 +129,7 @@ export default function Overview() {
     return (
       <>
         {title}
+        <Lanes />
         {isError ? <ErrorState error={error} onRetry={() => refetch()} /> : <LoadingState rows={8} />}
       </>
     );
@@ -249,9 +205,10 @@ export default function Overview() {
   return (
     <>
       {title}
-      <div className="panel">
+      <Lanes />
+      <div className="board">
         <MetricTabs metrics={metrics} selected={metric} onSelect={setMetric} panelId="overview-chart" />
-        <div id="overview-chart" role="tabpanel" aria-labelledby={`overview-chart-${metric}`}>
+        <div id="overview-chart" className="board-chart" role="tabpanel" aria-labelledby={`overview-chart-${metric}`}>
           {data.series.length === 0 ? (
             <EmptyState
               title="No data in this range"
@@ -273,7 +230,7 @@ export default function Overview() {
                   {previous.requests > 0 && `, change against the ${perMinute ? "hour" : range.label} before`}
                 </div>
               </div>
-              <div style={{ height: 340 }}>
+              <div style={{ height: 330 }}>
                 <TimeChart
                   points={points}
                   {...chart}
@@ -286,10 +243,7 @@ export default function Overview() {
           )}
         </div>
       </div>
-      <div className="overview-lists">
-        <Models data={data} />
-        <Providers />
-      </div>
+      <Models data={data} />
     </>
   );
 }

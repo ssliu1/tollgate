@@ -19,3 +19,14 @@ export function probeText(p: Provider): string {
   if (!p.probe_ok) return "failed";
   return p.probe_latency_ms === 0 ? "< 1 ms" : ms(p.probe_latency_ms);
 }
+
+export type Signal = "go" | "caution" | "stop" | "off";
+
+// The signal above the lane of a provider. Like on a real road the shape says it too, so nobody has to tell green
+// from red: an arrow is open, a cross is closed. The circuit breaker decides, because it decides who gets traffic.
+export function laneSignal(p: Provider): Signal {
+  if (!p.enabled) return "off";
+  if (p.breaker === "open") return "stop";
+  if (p.breaker === "half_open" || p.probe_ok === false || p.probe_error) return "caution";
+  return "go";
+}
