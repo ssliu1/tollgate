@@ -98,6 +98,7 @@ function Orgs() {
         title="New organization"
         open={creating}
         onCancel={() => setCreating(false)}
+        okText="Create organization"
         onOk={() => createForm.submit()}
         confirmLoading={create.isPending}
         destroyOnHidden
@@ -113,6 +114,7 @@ function Orgs() {
         title={`Top up ${topUp?.name ?? ""}`}
         open={!!topUp}
         onCancel={() => setTopUp(null)}
+        okText="Top up balance"
         onOk={() => topUpForm.submit()}
         confirmLoading={top.isPending}
         destroyOnHidden
@@ -196,6 +198,7 @@ function Projects() {
         title="New project"
         open={open}
         onCancel={() => setOpen(false)}
+        okText="Create project"
         onOk={() => form.submit()}
         confirmLoading={create.isPending}
         destroyOnHidden
@@ -363,6 +366,7 @@ function Keys() {
         title={editing === "new" ? "New API key" : "Edit API key"}
         open={editing !== null}
         onCancel={() => setEditing(null)}
+        okText={editing === "new" ? "Create key" : "Save key"}
         onOk={() => form.submit()}
         confirmLoading={save.isPending}
         destroyOnHidden

@@ -54,13 +54,13 @@ it("sends no cached-input price when the field is empty, and refuses one above t
   await userEvent.type(form.getByLabelText(/^Input/), "0.15");
   await userEvent.type(form.getByLabelText(/^Output/), "0.6");
   await userEvent.type(form.getByLabelText(/^Cached input/), "0.2");
-  await userEvent.click(form.getByRole("button", { name: "OK" }));
+  await userEvent.click(form.getByRole("button", { name: "Add price" }));
   expect(await screen.findByText("Must not be higher than the input price")).toBeTruthy();
   const posts = () => mock.mock.calls.filter(([, init]) => init?.method === "POST");
   expect(posts()).toHaveLength(0);
 
   await userEvent.clear(form.getByLabelText(/^Cached input/));
-  await userEvent.click(form.getByRole("button", { name: "OK" }));
+  await userEvent.click(form.getByRole("button", { name: "Add price" }));
   await waitFor(() => expect(posts()).toHaveLength(1));
   expect(JSON.parse(String(posts()[0][1]?.body))).toEqual({
     provider_id: 1,

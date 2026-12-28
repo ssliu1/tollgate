@@ -118,6 +118,7 @@ function Providers() {
         title={editing === "new" ? "New provider" : `Edit ${(editing as Provider | null)?.name ?? ""}`}
         open={editing !== null}
         onCancel={() => setEditing(null)}
+        okText={editing === "new" ? "Add provider" : "Save provider"}
         onOk={() => form.submit()}
         confirmLoading={save.isPending}
         destroyOnHidden
@@ -264,6 +265,7 @@ function Models() {
         title="New model alias"
         open={creating}
         onCancel={() => setCreating(false)}
+        okText="Create model"
         onOk={() => createForm.submit()}
         confirmLoading={create.isPending}
         destroyOnHidden
@@ -283,6 +285,7 @@ function Models() {
         width={820}
         open={!!editing}
         onCancel={() => setEditing(null)}
+        okText="Save routes"
         onOk={() => routesForm.submit()}
         confirmLoading={saveRoutes.isPending}
         destroyOnHidden
@@ -401,6 +404,7 @@ function Prices() {
         title="New price"
         open={open}
         onCancel={() => setOpen(false)}
+        okText="Add price"
         onOk={() => form.submit()}
         confirmLoading={create.isPending}
         destroyOnHidden
