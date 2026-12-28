@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: TollGate API
-  version: 0.9.1
+  version: 0.9.2
   license:
     name: MIT
     identifier: MIT
