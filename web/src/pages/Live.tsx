@@ -27,7 +27,13 @@ function matches(e: LiveEvent, status: StatusFilter, provider: string, text: str
 function Row({ e, onOpen }: { e: LiveEvent; onOpen: () => void }) {
   const failed = e.status < 400 ? "" : e.status < 500 ? " live-row-4xx" : " live-row-5xx";
   return (
-    <div className={`live-row${failed}`} onClick={onOpen} role="button" tabIndex={0}>
+    <div
+      className={`live-row${failed}`}
+      onClick={onOpen}
+      onKeyDown={(k) => k.key === "Enter" && onOpen()}
+      role="button"
+      tabIndex={0}
+    >
       <span className="num muted">{dayjs(e.time).format("HH:mm:ss")}</span>
       <StatusText status={e.status} code={e.error_code} />
       <span>{e.model || "—"}</span>
@@ -98,7 +104,7 @@ export default function Live() {
           {paused ? `Resume${pending ? ` (${pending} new)` : ""}` : "Pause"}
         </Button>
       </div>
-      <div className="panel live-table">
+      <div className="live-table">
         <div className="live-row live-head">
           <span>Time</span>
           <span>Status</span>

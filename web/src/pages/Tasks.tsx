@@ -4,6 +4,7 @@ import { Drawer, Segmented, Table } from "antd";
 import dayjs from "dayjs";
 import { get, type Page, type Task, type UsageEvent } from "../api";
 import { money, ms, num } from "../format";
+import CapMeter from "../components/CapMeter";
 import PageTitle from "../components/PageTitle";
 import State from "../components/State";
 import StatusText from "../components/StatusText";
@@ -83,7 +84,7 @@ export default function Tasks() {
           />
         }
       />
-      <p className="muted" style={{ marginTop: 0 }}>
+      <p className="page-intro muted">
         Calls with the same X-Run-Id, or the same first user message, are one task. Set the cap per task in the API key.
       </p>
       <Table
@@ -117,9 +118,14 @@ export default function Tasks() {
           },
           { title: "Cost", dataIndex: "cost_micros", align: "right", render: (v: number) => money(v) },
           {
+            title: "",
+            key: "meter",
+            width: 150,
+            render: (_, t) => <CapMeter spent={t.cost_micros} cap={t.cap_micros} stopped={t.stopped} />,
+          },
+          {
             title: "Cap",
             dataIndex: "cap_micros",
-            align: "right",
             render: (v: number) => (v === 0 ? <span className="muted">none</span> : money(v)),
           },
           {

@@ -25,9 +25,11 @@ export default function Login() {
 
   return (
     <div className="login-wrap">
-      <div className="panel login-card">
+      <div className="login-sign">
         <Brand />
-        <p className="muted">Sign in to the admin console</p>
+        <p>Sign in to the admin console</p>
+      </div>
+      <div className="login-card">
         {error && <Alert type="error" message={error} showIcon style={{ marginBottom: 16 }} />}
         <Form layout="vertical" onFinish={onFinish} requiredMark={false}>
           <Form.Item name="username" label="Username" rules={[{ required: true }]}>

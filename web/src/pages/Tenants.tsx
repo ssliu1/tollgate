@@ -130,7 +130,7 @@ function Orgs() {
       </Modal>
 
       <Drawer
-        title={`Balance ledger · ${txnsOf?.name ?? ""}`}
+        title={`Balance ledger of ${txnsOf?.name ?? ""}`}
         size={640}
         open={!!txnsOf}
         onClose={() => setTxnsOf(null)}
@@ -305,7 +305,7 @@ function Keys() {
             title: "Project",
             render: (_, k) => (
               <>
-                {k.project_name} <span className="muted">· {k.org_name}</span>
+                {k.project_name} <span className="muted">in {k.org_name}</span>
               </>
             ),
           },
@@ -372,7 +372,7 @@ function Keys() {
             <Form.Item name="project_id" label="Project" rules={[{ required: true }]}>
               <Select
                 placeholder="Select a project"
-                options={(projects.data ?? []).map((p) => ({ value: p.id, label: `${p.name} · ${p.org_name}` }))}
+                options={(projects.data ?? []).map((p) => ({ value: p.id, label: `${p.name} in ${p.org_name}` }))}
               />
             </Form.Item>
           )}
@@ -424,7 +424,7 @@ function Keys() {
           copyable={{ icon: <CopyOutlined />, text: secret }}
           className="mono"
           style={{
-            background: "var(--surfaceRaised)",
+            background: "var(--surface)",
             border: "1px solid var(--border)",
             padding: 12,
             borderRadius: "var(--radius)",

@@ -3,7 +3,7 @@ import { Navigate, Outlet, Route, Routes, useNavigate } from "react-router-dom";
 import { session, setUnauthorizedHandler } from "./api";
 import Login from "./pages/Login";
 import { ErrorBoundary, LoadingState } from "./components/States";
-import Sidebar from "./components/Sidebar";
+import SignNav from "./components/SignNav";
 
 // Pages are loaded on demand so the first screen (login) does not download the charting and table code.
 const Live = lazy(() => import("./pages/Live"));
@@ -17,12 +17,12 @@ const Providers = lazy(() => import("./pages/Providers"));
 const Usage = lazy(() => import("./pages/Usage"));
 const Audit = lazy(() => import("./pages/Audit"));
 
-// Shell shown to a logged-in admin: the sidebar and the active page.
+// Shell shown to a logged-in admin: the sign with the pages, and the active page.
 function Shell() {
   return (
     <div className="shell">
-      <Sidebar />
-      <main className="content">
+      <SignNav />
+      <main>
         <ErrorBoundary>
           <Suspense fallback={<LoadingState />}>
             <Outlet />

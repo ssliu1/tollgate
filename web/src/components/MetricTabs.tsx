@@ -19,8 +19,8 @@ function change(current: number, previous: number) {
   return `${ratio > 0 ? "+" : "−"}${Math.abs(ratio * 100).toFixed(1)}%`;
 }
 
-// A row of metrics; the selected one is drawn in the chart below. This is the ARIA tabs pattern: Tab reaches the
-// selected metric and the arrow keys move between them.
+// A board of metrics, like the board with the prices at a toll road; the selected one is drawn in the chart beside it.
+// This is the ARIA tabs pattern: Tab reaches the selected metric and the arrow keys move between them.
 export default function MetricTabs<K extends string>({
   metrics,
   selected,
@@ -37,7 +37,16 @@ export default function MetricTabs<K extends string>({
   const onKeyDown = (e: KeyboardEvent) => {
     const last = metrics.length - 1;
     const i = metrics.findIndex((m) => m.key === selected);
-    const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+    const after = i === last ? 0 : i + 1;
+    const before = i === 0 ? last : i - 1;
+    const next = {
+      ArrowDown: after,
+      ArrowRight: after,
+      ArrowUp: before,
+      ArrowLeft: before,
+      Home: 0,
+      End: last,
+    }[e.key];
     if (next === undefined) return;
     e.preventDefault();
     onSelect(metrics[next].key);
@@ -45,7 +54,14 @@ export default function MetricTabs<K extends string>({
   };
 
   return (
-    <div className="metric-tabs" role="tablist" aria-label="Metric" ref={list} onKeyDown={onKeyDown}>
+    <div
+      className="metric-tabs"
+      role="tablist"
+      aria-label="Metric"
+      aria-orientation="vertical"
+      ref={list}
+      onKeyDown={onKeyDown}
+    >
       {metrics.map((m) => {
         const delta = change(m.current, m.previous);
         return (
@@ -60,7 +76,7 @@ export default function MetricTabs<K extends string>({
             tabIndex={m.key === selected ? 0 : -1}
             onClick={() => onSelect(m.key)}
           >
-            <div>{m.label}</div>
+            <div className="metric-label">{m.label}</div>
             <div className="metric-value">{m.value}</div>
             <div className="metric-sub">
               {delta && <span className="metric-delta">{delta}</span>}

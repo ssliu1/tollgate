@@ -59,16 +59,18 @@ On 2026-12-22, standard benchmarks and an open-source coding agent ran through t
 
 ## Console
 
+It looks like a toll plaza. Each provider is a lane: a green arrow means open, a red cross means closed.
+
 <table>
 <tr>
-<td colspan="2" valign="top"><a href="docs/screenshots/tasks.png"><img src="docs/screenshots/tasks.png" alt="Tasks with their calls, cost and cap. The cap has stopped some of them"></a><br><b>Tasks</b><br><sub>What each agent task has cost, and which ones the cap has stopped</sub></td>
+<td colspan="2" valign="top"><a href="docs/screenshots/tasks.png"><img src="docs/screenshots/tasks.png" alt="Tasks with their calls and cost. A bar fills up to the cap, and a striped gate marks the tasks the cap has stopped"></a><br><b>Tasks</b><br><sub>What each agent task has cost, and which ones the cap has stopped</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" alt="Overview with four numbers, one chart, models and providers"></a><br><b>Overview</b><br><sub>Traffic, errors, speed and cost at a glance</sub></td>
+<td width="50%" valign="top"><a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" alt="Overview: one lane per provider with its signal, four numbers, one chart and the models"></a><br><b>Overview</b><br><sub>Traffic, errors, speed and cost at a glance</sub></td>
 <td width="50%" valign="top"><a href="docs/screenshots/drawer.png"><img src="docs/screenshots/drawer.png" alt="Requests with the request details drawer"></a><br><b>Requests</b><br><sub>Click a request to see where its time went</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="docs/screenshots/topology.png"><img src="docs/screenshots/topology.png" alt="Topology with one provider down"></a><br><b>Topology</b><br><sub>Who gets the traffic, and who is down (red)</sub></td>
+<td width="50%" valign="top"><a href="docs/screenshots/topology.png"><img src="docs/screenshots/topology.png" alt="Topology with one provider down"></a><br><b>Topology</b><br><sub>Who gets the traffic, and which lane is closed</sub></td>
 <td width="50%" valign="top"><a href="docs/screenshots/chaos.png"><img src="docs/screenshots/chaos.png" alt="Chaos during an outage of mock-a: mock-b has taken over"></a><br><b>Chaos</b><br><sub>Break a provider and watch what happens (demo only)</sub></td>
 </tr>
 </table>

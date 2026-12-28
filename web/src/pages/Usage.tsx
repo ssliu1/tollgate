@@ -68,7 +68,7 @@ function Summary({ filters }: { filters: Filters }) {
         </Button>
       </div>
       {data && data.length > 0 && (
-        <div className="panel" style={{ marginBottom: 16 }}>
+        <div className="usage-chart">
           <div className="panel-title">Requests</div>
           <div style={{ height: 220 }}>
             <ResponsiveContainer>

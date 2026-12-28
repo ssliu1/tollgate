@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="TollGate logo">
-<rect x="0.25" y="0.25" width="31.5" height="31.5" rx="6.75" fill="#171717" stroke="#484848" stroke-width="0.5"/>
-<path d="M5 16h7c6 0 4-7.5 10-7.5h5M12 16c6 0 4 7.5 10 7.5h5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+<rect width="32" height="32" rx="8" fill="#00694b"/>
+<rect x="2" y="2" width="28" height="28" rx="6.2" fill="none" stroke="#fff" stroke-width="1.5"/>
+<path d="M9.5 25V14.5" stroke="#fff" stroke-width="4.4"/>
+<path d="M9.5 18.5 26 7.5" stroke="#fff" stroke-width="3.6"/>
+<path d="m15.2 14.7 3-2M21.2 10.7l2.6-1.7" stroke="#e5382b" stroke-width="3.6"/>
+<path d="M5.8 25h7.4" stroke="#fff" stroke-width="2.4"/>
 </svg>

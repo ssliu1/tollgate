@@ -7,9 +7,8 @@ import { get, patch, post, put, type Model, type Price, type Provider } from "..
 import { money } from "../format";
 import { toMicros, useAction } from "../components/hooks";
 import PageTitle from "../components/PageTitle";
-import { probeText, providerState } from "../components/providerState";
-import State from "../components/State";
-import { useTheme } from "../useTheme";
+import ProviderSignal from "../components/ProviderSignal";
+import { probeText } from "../components/providerState";
 
 const KINDS = [
   { value: "openai_compat", label: "OpenAI-compatible" },
@@ -20,7 +19,6 @@ const KINDS = [
 // ---------- Providers ----------
 
 function Providers() {
-  const { palette } = useTheme();
   const { data, isLoading } = useQuery({
     queryKey: ["providers"],
     queryFn: () => get<Provider[]>("/providers"),
@@ -83,7 +81,7 @@ function Providers() {
           },
           {
             title: "State",
-            render: (_, p) => <State {...providerState(p, palette)} />,
+            render: (_, p) => <ProviderSignal provider={p} />,
           },
           {
             title: "Probe",
@@ -281,7 +279,7 @@ function Models() {
       </Modal>
 
       <Modal
-        title={`Routes · ${editing?.alias ?? ""}`}
+        title={`Routes of ${editing?.alias ?? ""}`}
         width={820}
         open={!!editing}
         onCancel={() => setEditing(null)}

@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { screen } from "@testing-library/react";
 import type { Provider } from "../api";
 import { palettes } from "../tokens";
-import { probeText, providerState } from "./providerState";
+import { laneSignal, probeText, providerState } from "./providerState";
 import StatusText from "./StatusText";
 import { renderConsole } from "../test/helpers";
 
@@ -18,6 +18,15 @@ it("names every provider state", () => {
   expect(state({ breaker: "half_open" })).toEqual({ label: "Half-open", color: palette.warn });
   expect(state({ probe_ok: false }).label).toBe("Probe failing");
   expect(state({ probe_error: "the provider refuses the API key (status 401)" }).label).toBe("Key refused");
+});
+
+it("closes the lane only when the breaker keeps traffic away", () => {
+  const signal = (change: Partial<Provider>) => laneSignal({ ...healthy, ...change });
+  expect(signal({})).toBe("go");
+  expect(signal({ breaker: "open" })).toBe("stop");
+  expect(signal({ breaker: "half_open" })).toBe("caution");
+  expect(signal({ probe_ok: false })).toBe("caution"); // the probe fails, but requests still go there
+  expect(signal({ enabled: false, breaker: "open" })).toBe("off");
 });
 
 it("shows the last probe", () => {

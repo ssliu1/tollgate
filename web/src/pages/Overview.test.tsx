@@ -115,6 +115,6 @@ it("shows which provider is down", async () => {
   ];
   stubApi(() => json(200, noTraffic), { ...topology, providers });
   renderConsole(<Overview />);
-  expect((await screen.findByText("mock-a")).closest("tr")?.textContent).toContain("Down");
-  expect(screen.getByText("mock-b").closest("tr")?.textContent).toContain("Healthy");
+  expect((await screen.findByText("mock-a")).closest("li")?.textContent).toContain("Down");
+  expect(screen.getByText("mock-b").closest("li")?.textContent).toContain("Healthy");
 });
