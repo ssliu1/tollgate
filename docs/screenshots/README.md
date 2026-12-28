@@ -6,12 +6,12 @@ only credentials are the development defaults from `deploy/docker-compose.yml`; 
 
 | File | Page |
 | --- | --- |
-| `chaos-failover.gif` | Chaos: a 503 outage on `mock-a`, the breaker opens, traffic moves to `mock-b`, then Reset and recovery (55 seconds, played at double speed) |
-| `overview.png` | Overview (1 hour): four numbers with their change, one chart for the chosen number, models and providers |
+| `chaos-failover.gif` | Chaos: a 503 outage on `mock-a`, the breaker opens, traffic moves to `mock-b`, then Reset and recovery (55 seconds, played at double speed; the cars were slowed down for the recording) |
+| `overview.png` | Overview (1 hour): a lane with a signal for each provider, four numbers with their change, one chart for the chosen number, and the models |
 | `live.png` | Requests: time, status, model, provider, key, latency, tokens and cost; a 404 and a call stopped by its cap (429) stand out |
-| `tasks.png` | Tasks: calls, tokens, cost and cap of each agent task; some were stopped by their cap |
+| `tasks.png` | Tasks: calls, tokens, cost and cap of each agent task; the bar fills up to the cap, and a striped gate marks the stopped ones |
 | `drawer.png` | Request details: where the time went, tokens, cost and a link to the trace |
-| `topology.png` | Topology with `mock-a` down (red) and `mock-b` carrying the chat traffic |
+| `topology.png` | Topology with the lane of `mock-a` closed and `mock-b` carrying the chat traffic |
 | `chaos.png` | Chaos during the same outage: the breaker log, `mock-a` down and `mock-b` taking over in the request chart |
 | `playground.png` | Playground: a streamed reply with its provider, first token time, tokens and cost |
 | `keys.png` | Organizations & keys: API keys with their limits |
